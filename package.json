@@ -2,14 +2,16 @@
   "name": "message-generator",
   "version": "1.0.0",
   "description": "A CLI tool for generating custom messages",
-  "main": "index.js",
+  "main": "src/index.js",
   "bin": {
-    "message-gen": "./bin/cli.js"
+    "message-gen": "./src/index.js"
   },
   "scripts": {
-    "start": "node bin/cli.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node bin/cli.js"
+    "start": "node src/index.js",
+    "test": "node test-runner.js",
+    "test:verbose": "node test-runner.js --verbose",
+    "dev": "node src/index.js",
+    "demo": "node src/index.js --help"
   },
   "keywords": [
     "cli",
