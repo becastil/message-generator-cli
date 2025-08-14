@@ -1,0 +1,326 @@
+{
+  "project_name": "message-generator",
+  "scan_timestamp": "2025-08-14T12:00:00Z",
+  "root_path": "/home/becastil/message-generator",
+  "total_files": 23,
+  "file_tree": {
+    "message-generator/": {
+      "type": "directory",
+      "description": "Root directory of the message generator CLI project",
+      "children": {
+        "README.md": {
+          "type": "file",
+          "size_kb": "~15KB",
+          "lines": 346,
+          "purpose": "Complete project documentation with usage examples",
+          "importance": "critical",
+          "testing_relevance": "high"
+        },
+        "package.json": {
+          "type": "file", 
+          "size_kb": "~1KB",
+          "lines": 31,
+          "purpose": "Project configuration, dependencies, and scripts",
+          "importance": "critical",
+          "testing_relevance": "high"
+        },
+        "script.js": {
+          "type": "file",
+          "size_kb": "~4KB", 
+          "lines": 87,
+          "purpose": "Quickstart single-file educational version",
+          "importance": "high",
+          "testing_relevance": "critical",
+          "entry_point": true
+        },
+        "src/": {
+          "type": "directory",
+          "description": "Modular production-ready implementation",
+          "children": {
+            "index.js": {
+              "type": "file",
+              "size_kb": "~15KB",
+              "lines": 357,
+              "purpose": "Main CLI entry point with argument parsing",
+              "importance": "critical",
+              "testing_relevance": "critical",
+              "entry_point": true,
+              "shebang": "#!/usr/bin/env node"
+            },
+            "compose.js": {
+              "type": "file", 
+              "size_kb": "~16KB",
+              "lines": 372,
+              "purpose": "Core message composition logic and seeded randomization",
+              "importance": "critical",
+              "testing_relevance": "critical",
+              "key_features": ["seeded_random", "pure_functions", "themes"]
+            },
+            "data/": {
+              "type": "directory",
+              "description": "Themed data modules for message components",
+              "children": {
+                "subjects.js": {
+                  "type": "file",
+                  "size_kb": "~3KB",
+                  "lines": "~80",
+                  "purpose": "Opening phrases for all themes (25+ per theme)",
+                  "importance": "high",
+                  "testing_relevance": "medium",
+                  "data_categories": ["inspirational", "astrology", "jokes"]
+                },
+                "actions.js": {
+                  "type": "file",
+                  "size_kb": "~3KB", 
+                  "lines": "~80",
+                  "purpose": "Middle action phrases for all themes (25+ per theme)",
+                  "importance": "high",
+                  "testing_relevance": "medium",
+                  "data_categories": ["inspirational", "astrology", "jokes"]
+                },
+                "twists.js": {
+                  "type": "file",
+                  "size_kb": "~4KB",
+                  "lines": "~100",
+                  "purpose": "Ending phrases with intensity levels (25+ per theme)",
+                  "importance": "high", 
+                  "testing_relevance": "high",
+                  "data_categories": ["inspirational", "astrology", "jokes"],
+                  "intensity_levels": ["low", "medium", "high"]
+                }
+              }
+            }
+          }
+        },
+        "tests/": {
+          "type": "directory",
+          "description": "Comprehensive test suite",
+          "children": {
+            "compose.test.js": {
+              "type": "file",
+              "size_kb": "~8KB",
+              "lines": "~200",
+              "purpose": "Unit tests for composition module",
+              "importance": "high",
+              "testing_relevance": "critical",
+              "test_categories": ["unit", "integration", "deterministic"]
+            }
+          }
+        },
+        "test-runner.js": {
+          "type": "file",
+          "size_kb": "~6KB",
+          "lines": "~150",
+          "purpose": "Custom test framework (zero dependencies)",
+          "importance": "medium",
+          "testing_relevance": "high",
+          "features": ["colored_output", "test_discovery", "error_handling"]
+        },
+        "test-script.js": {
+          "type": "file",
+          "size_kb": "~2KB",
+          "lines": "~50",
+          "purpose": "Test runner specifically for script.js version",
+          "importance": "medium",
+          "testing_relevance": "high"
+        },
+        "test-modular.js": {
+          "type": "file",
+          "size_kb": "~2KB", 
+          "lines": "~50",
+          "purpose": "Test runner specifically for modular src/ version",
+          "importance": "medium",
+          "testing_relevance": "high"
+        },
+        "bin/": {
+          "type": "directory",
+          "description": "Binary/executable files",
+          "children": {
+            "cli.js": {
+              "type": "file",
+              "size_kb": "~1KB",
+              "lines": "~20",
+              "purpose": "npm binary entry point",
+              "importance": "medium",
+              "testing_relevance": "medium",
+              "entry_point": true
+            }
+          }
+        },
+        "demo-advanced.js": {
+          "type": "file",
+          "size_kb": "~3KB",
+          "lines": "~80",
+          "purpose": "Advanced feature demonstration script",
+          "importance": "low",
+          "testing_relevance": "medium"
+        },
+        "index.js": {
+          "type": "file",
+          "size_kb": "~1KB",
+          "lines": "~10", 
+          "purpose": "Root index file (points to src/index.js)",
+          "importance": "low",
+          "testing_relevance": "low"
+        },
+        "test/": {
+          "type": "directory",
+          "description": "Additional test files",
+          "children": {
+            "advanced-cli.test.jest.js": {
+              "type": "file",
+              "size_kb": "~3KB",
+              "lines": "~80",
+              "purpose": "Jest-based CLI integration tests",
+              "importance": "medium",
+              "testing_relevance": "high",
+              "framework": "jest"
+            }
+          }
+        },
+        ".vscode/": {
+          "type": "directory",
+          "description": "VS Code workspace configuration",
+          "children": {
+            "settings.json": {
+              "type": "file",
+              "purpose": "Editor settings and preferences",
+              "importance": "low",
+              "testing_relevance": "none"
+            },
+            "launch.json": {
+              "type": "file", 
+              "purpose": "Debugger configuration",
+              "importance": "low",
+              "testing_relevance": "low"
+            },
+            "extensions.json": {
+              "type": "file",
+              "purpose": "Recommended VS Code extensions",
+              "importance": "low", 
+              "testing_relevance": "none"
+            }
+          }
+        },
+        ".eslintrc.json": {
+          "type": "file",
+          "size_kb": "~1KB",
+          "purpose": "ESLint configuration for code quality",
+          "importance": "low",
+          "testing_relevance": "none"
+        },
+        ".prettierrc.json": {
+          "type": "file",
+          "size_kb": "<1KB",
+          "purpose": "Prettier configuration for code formatting", 
+          "importance": "low",
+          "testing_relevance": "none"
+        }
+      }
+    }
+  },
+  "key_entry_points": {
+    "quickstart": {
+      "command": "node script.js",
+      "file": "script.js",
+      "description": "Single-file educational version"
+    },
+    "modular_cli": {
+      "command": "node src/index.js [options]",
+      "file": "src/index.js", 
+      "description": "Full-featured CLI with all options"
+    },
+    "npm_binary": {
+      "command": "message-gen [options]",
+      "file": "bin/cli.js",
+      "description": "Global npm package entry point"
+    }
+  },
+  "test_entry_points": {
+    "all_tests": {
+      "command": "npm test",
+      "runner": "test-runner.js",
+      "description": "Run all tests via custom test framework"
+    },
+    "verbose_tests": {
+      "command": "npm run test:verbose", 
+      "runner": "test-runner.js",
+      "description": "Detailed test output with additional logging"
+    },
+    "unit_tests": {
+      "command": "node tests/compose.test.js",
+      "file": "tests/compose.test.js",
+      "description": "Direct unit test execution"
+    },
+    "script_tests": {
+      "command": "node test-script.js",
+      "file": "test-script.js", 
+      "description": "Test the quickstart script.js version"
+    },
+    "modular_tests": {
+      "command": "node test-modular.js",
+      "file": "test-modular.js",
+      "description": "Test the modular src/ version"
+    }
+  },
+  "critical_testing_files": [
+    "script.js",
+    "src/index.js", 
+    "src/compose.js",
+    "src/data/subjects.js",
+    "src/data/actions.js",
+    "src/data/twists.js",
+    "tests/compose.test.js"
+  ],
+  "data_files": {
+    "subjects": {
+      "file": "src/data/subjects.js",
+      "themes": ["inspirational", "astrology", "jokes"],
+      "items_per_theme": 25,
+      "total_combinations_contribution": "25x multiplier"
+    },
+    "actions": {
+      "file": "src/data/actions.js", 
+      "themes": ["inspirational", "astrology", "jokes"],
+      "items_per_theme": 25,
+      "total_combinations_contribution": "25x multiplier"
+    },
+    "twists": {
+      "file": "src/data/twists.js",
+      "themes": ["inspirational", "astrology", "jokes"],
+      "items_per_theme": 25,
+      "intensity_levels": 3,
+      "total_combinations_contribution": "25x multiplier with intensity filtering"
+    }
+  },
+  "testing_priority": {
+    "critical": [
+      "Message generation functionality",
+      "CLI argument parsing", 
+      "Seeded randomization",
+      "All output formats",
+      "Theme switching",
+      "Error handling"
+    ],
+    "high": [
+      "Deterministic behavior verification",
+      "Count parameter validation",
+      "Intensity filtering",
+      "Metadata inclusion",
+      "No-duplicates feature"
+    ],
+    "medium": [
+      "Help display",
+      "Edge case inputs",
+      "File structure integrity",
+      "Script vs modular comparison"
+    ]
+  },
+  "estimated_test_coverage": {
+    "total_test_scenarios": 150,
+    "automated_tests": 45,
+    "manual_cli_tests": 60, 
+    "edge_case_tests": 30,
+    "comparison_tests": 15
+  }
+}

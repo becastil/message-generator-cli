@@ -1,0 +1,376 @@
+{
+  "eval_framework": {
+    "name": "Message Generator CLI Evaluation Rubric",
+    "version": "1.0",
+    "description": "Comprehensive evaluation criteria for testing the message generator CLI application",
+    "total_weight": 100,
+    "pass_threshold": 75
+  },
+  "evaluation_categories": {
+    "functionality": {
+      "weight": 40,
+      "description": "Core application functionality and feature completeness",
+      "criteria": {
+        "message_generation": {
+          "weight": 15,
+          "description": "Basic message generation works correctly",
+          "test_methods": ["automated", "manual"],
+          "scoring": {
+            "5": "All themes generate well-formed messages consistently",
+            "4": "Most themes work correctly with minor formatting issues",
+            "3": "Core functionality works but some themes have issues",
+            "2": "Basic generation works but with significant problems",
+            "1": "Message generation is broken or inconsistent"
+          }
+        },
+        "cli_argument_parsing": {
+          "weight": 10,
+          "description": "Command-line arguments parsed and handled correctly",
+          "test_methods": ["automated"],
+          "scoring": {
+            "5": "All CLI options work correctly with proper validation",
+            "4": "Most options work with minor parsing issues",
+            "3": "Core options work but some edge cases fail",
+            "2": "Basic parsing works but many options broken",
+            "1": "CLI parsing is fundamentally broken"
+          }
+        },
+        "output_formats": {
+          "weight": 10,
+          "description": "All output formats produce correct results",
+          "test_methods": ["automated", "validation"],
+          "scoring": {
+            "5": "All formats (plain, JSON, detailed, markdown) work perfectly",
+            "4": "Most formats work correctly with minor issues",
+            "3": "Core formats work but some have formatting problems",
+            "2": "Only basic formats work correctly",
+            "1": "Output formatting is broken or invalid"
+          }
+        },
+        "theme_system": {
+          "weight": 5,
+          "description": "All themes produce appropriate content",
+          "test_methods": ["content_analysis", "manual"],
+          "scoring": {
+            "5": "All themes produce thematically appropriate, varied content",
+            "4": "Most themes work well with good content variety",
+            "3": "Themes work but content could be more varied",
+            "2": "Some themes work but content is repetitive",
+            "1": "Themes don't produce appropriate content"
+          }
+        }
+      }
+    },
+    "reliability": {
+      "weight": 25,
+      "description": "Consistency, determinism, and error handling",
+      "criteria": {
+        "deterministic_behavior": {
+          "weight": 10,
+          "description": "Seeded randomization produces consistent results",
+          "test_methods": ["automated", "regression"],
+          "scoring": {
+            "5": "Same seed always produces identical output across runs",
+            "4": "Mostly consistent with occasional minor variations",
+            "3": "Generally consistent but some variation in edge cases",
+            "2": "Inconsistent behavior with seeded generation",
+            "1": "Deterministic behavior is broken"
+          }
+        },
+        "error_handling": {
+          "weight": 8,
+          "description": "Graceful handling of invalid inputs with helpful messages",
+          "test_methods": ["edge_case_testing"],
+          "scoring": {
+            "5": "All error cases handled with clear, actionable messages",
+            "4": "Most errors handled well with good messages",
+            "3": "Basic error handling with adequate messages",
+            "2": "Some error handling but poor user guidance",
+            "1": "Poor error handling, crashes, or unhelpful messages"
+          }
+        },
+        "input_validation": {
+          "weight": 7,
+          "description": "Proper validation of all user inputs",
+          "test_methods": ["boundary_testing", "automated"],
+          "scoring": {
+            "5": "All inputs properly validated with appropriate ranges",
+            "4": "Most inputs validated with minor edge case issues",
+            "3": "Basic validation works but some gaps",
+            "2": "Limited validation with several bypass cases",
+            "1": "Poor or missing input validation"
+          }
+        }
+      }
+    },
+    "usability": {
+      "weight": 15,
+      "description": "User experience and ease of use",
+      "criteria": {
+        "help_documentation": {
+          "weight": 5,
+          "description": "Complete and accurate help information",
+          "test_methods": ["manual", "documentation_review"],
+          "scoring": {
+            "5": "Complete help with examples, clear explanations",
+            "4": "Good help coverage with minor omissions",
+            "3": "Basic help information provided",
+            "2": "Limited help with some missing information",
+            "1": "Poor or missing help documentation"
+          }
+        },
+        "error_message_clarity": {
+          "weight": 5,
+          "description": "Error messages provide clear guidance",
+          "test_methods": ["usability_testing"],
+          "scoring": {
+            "5": "All error messages clear, specific, with suggested fixes",
+            "4": "Most error messages helpful and actionable",
+            "3": "Generally understandable error messages",
+            "2": "Some error messages unclear or unhelpful",
+            "1": "Poor error messages that don't help users"
+          }
+        },
+        "output_readability": {
+          "weight": 5,
+          "description": "Generated output is well-formatted and readable",
+          "test_methods": ["manual", "format_validation"],
+          "scoring": {
+            "5": "All output formats perfectly readable and well-structured",
+            "4": "Most output clear with minor formatting issues",
+            "3": "Generally readable but some formatting inconsistencies",
+            "2": "Readable but poor formatting affects usability",
+            "1": "Output is difficult to read or poorly formatted"
+          }
+        }
+      }
+    },
+    "performance": {
+      "weight": 10,
+      "description": "Speed, efficiency, and resource usage",
+      "criteria": {
+        "startup_time": {
+          "weight": 4,
+          "description": "Application starts quickly",
+          "test_methods": ["performance_testing"],
+          "benchmarks": {
+            "excellent": "< 0.5 seconds",
+            "good": "< 1.0 seconds", 
+            "acceptable": "< 2.0 seconds",
+            "poor": "< 5.0 seconds",
+            "unacceptable": ">= 5.0 seconds"
+          },
+          "scoring": {
+            "5": "Startup time < 0.5 seconds",
+            "4": "Startup time < 1.0 seconds",
+            "3": "Startup time < 2.0 seconds",
+            "2": "Startup time < 5.0 seconds",
+            "1": "Startup time >= 5.0 seconds"
+          }
+        },
+        "batch_generation_speed": {
+          "weight": 3,
+          "description": "Large batches (100 messages) complete quickly",
+          "test_methods": ["performance_testing"],
+          "benchmarks": {
+            "excellent": "< 1.0 seconds",
+            "good": "< 3.0 seconds",
+            "acceptable": "< 5.0 seconds", 
+            "poor": "< 10.0 seconds",
+            "unacceptable": ">= 10.0 seconds"
+          },
+          "scoring": {
+            "5": "100 messages generated in < 1.0 seconds",
+            "4": "100 messages generated in < 3.0 seconds",
+            "3": "100 messages generated in < 5.0 seconds",
+            "2": "100 messages generated in < 10.0 seconds",
+            "1": "100 messages take >= 10.0 seconds"
+          }
+        },
+        "memory_efficiency": {
+          "weight": 3,
+          "description": "Reasonable memory usage",
+          "test_methods": ["resource_monitoring"],
+          "benchmarks": {
+            "excellent": "< 25MB",
+            "good": "< 50MB",
+            "acceptable": "< 100MB",
+            "poor": "< 200MB", 
+            "unacceptable": ">= 200MB"
+          },
+          "scoring": {
+            "5": "Memory usage < 25MB",
+            "4": "Memory usage < 50MB", 
+            "3": "Memory usage < 100MB",
+            "2": "Memory usage < 200MB",
+            "1": "Memory usage >= 200MB"
+          }
+        }
+      }
+    },
+    "code_quality": {
+      "weight": 10,
+      "description": "Code structure, maintainability, and best practices",
+      "criteria": {
+        "architecture": {
+          "weight": 4,
+          "description": "Well-structured, modular code organization",
+          "test_methods": ["code_review"],
+          "scoring": {
+            "5": "Excellent separation of concerns, clear module boundaries",
+            "4": "Good architecture with minor structural issues",
+            "3": "Reasonable structure with some coupling issues",
+            "2": "Basic structure but architectural problems",
+            "1": "Poor architecture, tightly coupled code"
+          }
+        },
+        "test_coverage": {
+          "weight": 3,
+          "description": "Comprehensive test coverage of functionality",
+          "test_methods": ["test_analysis"],
+          "scoring": {
+            "5": "Excellent test coverage (>90%) including edge cases",
+            "4": "Good test coverage (>75%) with most scenarios",
+            "3": "Adequate coverage (>60%) of core functionality",
+            "2": "Basic tests (>40%) but gaps in coverage",
+            "1": "Poor test coverage (<40%) or missing tests"
+          }
+        },
+        "documentation": {
+          "weight": 3,
+          "description": "Clear code comments and documentation",
+          "test_methods": ["documentation_review"],
+          "scoring": {
+            "5": "Excellent documentation with clear examples",
+            "4": "Good documentation with minor gaps",
+            "3": "Adequate documentation for core features",
+            "2": "Basic documentation but some areas unclear",
+            "1": "Poor or missing documentation"
+          }
+        }
+      }
+    }
+  },
+  "test_execution_guidelines": {
+    "automated_tests": {
+      "description": "Tests that can be run automatically",
+      "execution_method": "npm test",
+      "pass_criteria": "All tests pass without errors",
+      "regression_testing": "Run on every code change"
+    },
+    "manual_tests": {
+      "description": "Tests requiring human evaluation",
+      "execution_method": "Follow click_tours.md procedures",
+      "evaluation_criteria": "Human judgment of output quality",
+      "frequency": "Before releases and major changes"
+    },
+    "performance_tests": {
+      "description": "Timing and resource usage measurements",
+      "execution_method": "time command and resource monitoring",
+      "baseline_requirements": "Document baseline performance metrics",
+      "regression_threshold": "No more than 20% performance degradation"
+    }
+  },
+  "scoring_methodology": {
+    "individual_criteria": {
+      "scale": "1-5 Likert scale",
+      "anchors": {
+        "5": "Excellent - Exceeds expectations significantly",
+        "4": "Good - Meets expectations with minor issues",
+        "3": "Satisfactory - Meets basic requirements",
+        "2": "Below Average - Has significant issues but functional",
+        "1": "Poor - Major problems or non-functional"
+      }
+    },
+    "category_scores": {
+      "calculation": "Weighted average of criteria scores within category",
+      "weight_application": "Individual criterion weight * score"
+    },
+    "overall_score": {
+      "calculation": "Weighted average of category scores",
+      "weight_application": "Category weight * category score",
+      "scale": "0-100 points"
+    }
+  },
+  "evaluation_workflow": {
+    "preparation": [
+      "Set up clean test environment",
+      "Verify Node.js version compatibility",
+      "Run npm install for development dependencies",
+      "Review test matrix and golden set"
+    ],
+    "execution": [
+      "Run automated test suite (npm test)",
+      "Execute manual testing tours (click_tours.md)",
+      "Perform performance benchmarking",
+      "Validate against golden set outputs",
+      "Review code quality metrics"
+    ],
+    "scoring": [
+      "Score each criterion individually",
+      "Calculate category weighted averages",
+      "Compute overall weighted score",
+      "Document any issues or recommendations"
+    ],
+    "reporting": [
+      "Generate score summary by category",
+      "List specific issues found",
+      "Provide recommendations for improvement", 
+      "Compare against previous evaluations"
+    ]
+  },
+  "pass_fail_criteria": {
+    "minimum_passing_score": 75,
+    "critical_failure_conditions": [
+      "Core message generation doesn't work",
+      "CLI completely non-functional",
+      "Deterministic behavior broken",
+      "Major security vulnerabilities"
+    ],
+    "category_minimums": {
+      "functionality": 60,
+      "reliability": 70,
+      "usability": 50,
+      "performance": 40,
+      "code_quality": 50
+    }
+  },
+  "comparison_framework": {
+    "baseline_vs_candidate": {
+      "description": "Framework for comparing script.js vs src/index.js versions",
+      "evaluation_dimensions": [
+        "Feature completeness",
+        "Code organization", 
+        "Performance characteristics",
+        "Educational value",
+        "Production readiness"
+      ]
+    },
+    "regression_testing": {
+      "description": "Ensure changes don't break existing functionality",
+      "required_tests": [
+        "All golden set tests must pass",
+        "Performance within 20% of baseline",
+        "No new critical failures",
+        "Backward compatibility maintained"
+      ]
+    }
+  },
+  "quality_gates": {
+    "development": {
+      "minimum_score": 60,
+      "required_tests": "Automated tests pass",
+      "description": "Minimum quality for development builds"
+    },
+    "staging": {
+      "minimum_score": 75,
+      "required_tests": "All automated + critical manual tests",
+      "description": "Quality gate for staging deployment"
+    },
+    "production": {
+      "minimum_score": 85,
+      "required_tests": "Complete test suite + performance validation",
+      "description": "Production release quality standard"
+    }
+  }
+}

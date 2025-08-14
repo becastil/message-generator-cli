@@ -1,0 +1,76 @@
+Test_ID,Category,Test_Name,Priority,Command,Expected_Behavior,Expected_Output_Pattern,Pass_Criteria,Edge_Case,Automated
+T001,Basic_Functionality,Default_Message_Generation,Critical,node src/index.js,Generates single inspirational message,Today you will [action] [subject] [twist].,Message contains all 3 components and ends with period,No,Yes
+T002,Basic_Functionality,Script_Version_Basic,Critical,node script.js,Generates single message from quickstart version,True [subject] [action] [twist].,Message starts with 'True' and contains 3 components,No,Yes
+T003,Theme_Testing,Inspirational_Theme,Critical,node src/index.js -t inspirational,Generates inspirational message,Motivational content with growth focus,Message contains positive/growth-oriented language,No,Yes
+T004,Theme_Testing,Astrology_Theme,Critical,node src/index.js -t astrology,Generates astrology-themed message,Cosmic/celestial themed content,Message contains astrology-related terms,No,Yes
+T005,Theme_Testing,Jokes_Theme,Critical,node src/index.js -t jokes,Generates humorous message,Silly/absurd content combination,Message contains everyday situations with absurd twists,No,Yes
+T006,Theme_Testing,Theme_Case_Insensitive,High,node src/index.js -t INSPIRATIONAL,Accepts uppercase theme name,Same as inspirational theme,Theme normalized to lowercase internally,No,Yes
+T007,Theme_Testing,Theme_Shorthand,High,node src/index.js jokes,Theme as positional argument,Same as -t jokes,Parses theme without -t flag,No,Yes
+T008,Count_Parameter,Single_Count_Explicit,High,node src/index.js -c 1,Generates exactly 1 message,Single message output,Only one message generated,No,Yes
+T009,Count_Parameter,Multiple_Count_Small,High,node src/index.js -c 3,Generates exactly 3 messages,Three numbered messages,All messages different if no seed,No,Yes
+T010,Count_Parameter,Multiple_Count_Large,High,node src/index.js -c 25,Generates 25 messages,25 numbered messages,All 25 messages present and unique,No,Yes
+T011,Count_Parameter,Maximum_Count,High,node src/index.js -c 100,Generates 100 messages,100 numbered messages,All 100 messages present,Yes,Yes
+T012,Seeded_Randomization,Basic_Seed,Critical,node src/index.js --seed 42,Deterministic output with seed 42,Consistent message every run,Same message on repeated execution,No,Yes
+T013,Seeded_Randomization,Same_Seed_Reproducible,Critical,node src/index.js --seed 123 && node src/index.js --seed 123,Two executions produce identical output,Identical messages,Both outputs exactly match,No,Yes
+T014,Seeded_Randomization,Different_Seed_Different,High,node src/index.js --seed 42 && node src/index.js --seed 43,Different seeds produce different output,Different messages,Messages differ between seeds,No,Yes
+T015,Seeded_Randomization,Seed_With_Count,High,node src/index.js --seed 42 -c 5,Reproducible sequence of 5 messages,5 consistent messages every run,Same sequence on repeated execution,No,Yes
+T016,Output_Formats,Plain_Format,High,node src/index.js -f plain,Plain text output (default),Simple message string only,No extra formatting or metadata,No,Yes
+T017,Output_Formats,JSON_Format,Critical,node src/index.js -f json,Valid JSON output,{\"message\": \"...\", \"theme\": \"...\"},Valid JSON structure with message and theme,No,Yes
+T018,Output_Formats,Detailed_Format,High,node src/index.js -f detailed -m,Detailed text with metadata,Multi-line output with metadata,Contains Message:, Theme:, Components: lines,No,Yes
+T019,Output_Formats,Markdown_Format,High,node src/index.js -f markdown -m,Markdown formatted output,Markdown headers and formatting,Contains ## headers and > blockquote,No,Yes
+T020,Output_Formats,JSON_Multiple_Messages,High,node src/index.js -f json -c 3,JSON array of messages,[{...},{...},{...}],Valid JSON array with 3 objects,No,Yes
+T021,Metadata_Testing,Metadata_Included,High,node src/index.js -m,Includes generation metadata,Output contains metadata fields,Shows components breakdown and timestamp,No,Yes
+T022,Metadata_Testing,Metadata_With_Seed,High,node src/index.js -m --seed 42,Metadata shows seed value,Metadata contains seed information,Seed value visible in metadata,No,Yes
+T023,Metadata_Testing,No_Metadata_Default,Medium,node src/index.js,No metadata by default,Plain message only,No metadata fields present,No,Yes
+T024,Intensity_Filtering,Low_Intensity,High,node src/index.js -i low,Filters for low-intensity endings,Gentle/subtle message endings,Ending phrases are mild/gentle,No,Yes
+T025,Intensity_Filtering,Medium_Intensity,High,node src/index.js -i medium,Filters for medium-intensity endings,Moderate impact endings,Ending phrases have moderate impact,No,Yes
+T026,Intensity_Filtering,High_Intensity,High,node src/index.js -i high,Filters for high-intensity endings,Bold/dramatic endings,Ending phrases are strong/dramatic,No,Yes
+T027,Intensity_Filtering,Invalid_Intensity,Medium,node src/index.js -i invalid,Error for invalid intensity,Error message about invalid intensity,Clear error message and exit code 1,Yes,Yes
+T028,No_Duplicates,No_Duplicates_Single,High,node src/index.js --no-duplicates,Ensures unique components in message,Subject/action/twist all different,No repeated words between components,No,Yes
+T029,No_Duplicates,No_Duplicates_Metadata,High,node src/index.js --no-duplicates -m,Shows no-duplicates in metadata,Metadata indicates feature enabled,\"noDuplicates: true\" in metadata,No,Yes
+T030,Help_System,Help_Display,Medium,node src/index.js --help,Shows complete help information,Multi-line help text with all options,Contains usage, options, examples sections,No,Yes
+T031,Help_System,Help_Short_Flag,Medium,node src/index.js -h,Shows help with short flag,Same as --help output,Identical help content,No,Yes
+T032,Help_System,Help_Exit_Code,Medium,node src/index.js --help; echo $?,Exits with code 0 after help,Help displayed and clean exit,Exit code 0 (success),No,Yes
+T033,Error_Handling,Invalid_Theme,High,node src/index.js -t invalidtheme,Error for invalid theme,Error message with available themes,Lists valid themes and exits with code 1,Yes,Yes
+T034,Error_Handling,Invalid_Count_Zero,High,node src/index.js -c 0,Error for count = 0,Error about count range,\"Count must be between 1 and 100\",Yes,Yes
+T035,Error_Handling,Invalid_Count_Negative,High,node src/index.js -c -5,Error for negative count,Error about count range,\"Count must be between 1 and 100\",Yes,Yes
+T036,Error_Handling,Invalid_Count_Too_Large,High,node src/index.js -c 150,Error for count > 100,Error about maximum count,\"Count must be between 1 and 100\",Yes,Yes
+T037,Error_Handling,Invalid_Count_Non_Number,High,node src/index.js -c abc,Error for non-numeric count,Error about invalid count,Clear error message about count format,Yes,Yes
+T038,Error_Handling,Invalid_Format,High,node src/index.js -f invalidformat,Error for invalid format,Error with available formats,Lists valid formats and exits with code 1,Yes,Yes
+T039,Error_Handling,Invalid_Seed_Non_Number,High,node src/index.js --seed abc,Error for non-numeric seed,Error about seed format,\"Seed must be a valid integer\",Yes,Yes
+T040,Error_Handling,Unknown_Argument,Medium,node src/index.js --unknown,Error for unknown argument,Error about unknown argument,Clear message about unknown option,Yes,Yes
+T041,CLI_Combinations,Theme_Count_Format,High,node src/index.js -t astrology -c 3 -f json,Multiple options work together,JSON array of 3 astrology messages,Combines all specified options correctly,No,Yes
+T042,CLI_Combinations,Seed_Metadata_Format,High,node src/index.js --seed 42 -m -f detailed,Seed + metadata + format,Detailed format with seed in metadata,Shows deterministic seed in metadata,No,Yes
+T043,CLI_Combinations,All_Options_Combined,High,node src/index.js -t jokes -c 2 --seed 123 -f markdown -m -i high --no-duplicates,All major options together,Complex combination output,All options respected in output,No,Yes
+T044,Edge_Cases,Empty_Arguments,Medium,node src/index.js,Default behavior with no args,Single inspirational message,Uses all default values,Yes,Yes
+T045,Edge_Cases,Whitespace_Theme,Medium,node src/index.js -t \" jokes \",Theme with whitespace,Handles whitespace in theme,Trims whitespace and processes correctly,Yes,Yes
+T046,Edge_Cases,Maximum_Boundary_Count,High,node src/index.js -c 100,Boundary test for max count,100 messages generated,Exactly 100 messages without errors,Yes,Yes
+T047,Edge_Cases,Minimum_Boundary_Count,High,node src/index.js -c 1,Boundary test for min count,Single message generated,Exactly 1 message without errors,Yes,Yes
+T048,Edge_Cases,Large_Seed_Value,Medium,node src/index.js --seed 2147483647,Maximum 32-bit integer seed,Deterministic message with large seed,Handles large seed values correctly,Yes,Yes
+T049,Edge_Cases,Zero_Seed,Medium,node src/index.js --seed 0,Zero seed value,Deterministic message with seed 0,Handles zero seed correctly,Yes,Yes
+T050,Edge_Cases,Negative_Seed,Medium,node src/index.js --seed -123,Negative seed value,Deterministic message with negative seed,Handles negative seeds correctly,Yes,Yes
+T051,Performance,Startup_Time,Medium,time node src/index.js,Measures startup performance,Message generated quickly,Startup time < 1 second,No,No
+T052,Performance,Large_Batch_Performance,Medium,time node src/index.js -c 100,Performance with maximum messages,100 messages generated efficiently,Execution time < 5 seconds,No,No
+T053,Performance,Memory_Usage,Low,node --max-old-space-size=32 src/index.js -c 100,Memory efficiency test,Runs within memory constraints,No out-of-memory errors,No,No
+T054,Comparison_Testing,Script_vs_Modular_Basic,High,node script.js && node src/index.js,Compare basic outputs,Both generate valid messages,Both produce well-formed messages,No,No
+T055,Comparison_Testing,Script_vs_Modular_Structure,Medium,Compare message structure patterns,Verify consistent message patterns,Similar grammatical structures,Both follow expected message patterns,No,No
+T056,File_Integrity,Data_Files_Accessible,Critical,Test data files can be loaded,All theme data loads successfully,No file loading errors,All data modules export expected structure,No,Yes
+T057,File_Integrity,Required_Functions_Exported,Critical,Test module exports,All expected functions available,Functions callable without errors,All documented functions exist,No,Yes
+T058,Regression_Testing,Deterministic_Consistency,Critical,Multiple runs of same seed,Seeded output remains consistent,Identical outputs across runs,No variation in seeded results,No,Yes
+T059,Regression_Testing,Data_Integrity_Check,High,Verify data arrays not empty,All data arrays contain items,No empty arrays in data modules,All themes have sufficient data,No,Yes
+T060,Regression_Testing,Function_Return_Types,High,Test function return types,Functions return expected types,Correct return type validation,All functions return documented types,No,Yes
+T061,Integration_Testing,CLI_to_Compose_Integration,High,Test CLI calls compose correctly,CLI properly invokes composition,Valid messages generated via CLI,CLI arguments properly passed to composer,No,Yes
+T062,Integration_Testing,Data_Loading_Integration,High,Test data modules load in compose,Data modules integrate with composer,All themes accessible,Composer can access all data modules,No,Yes
+T063,Integration_Testing,Format_Integration,High,Test format functions work with CLI,All formats work via CLI,Proper format output from CLI,CLI properly invokes format functions,No,Yes
+T064,Security_Testing,Input_Sanitization,Medium,Test with special characters,Special chars in arguments handled,No code injection possible,Safe handling of all input characters,Yes,Yes
+T065,Security_Testing,Path_Traversal_Prevention,Low,Test path-related inputs,No path traversal vulnerabilities,Safe file access only,Cannot access files outside project,Yes,Yes
+T066,Usability_Testing,Error_Message_Clarity,High,Test error message helpfulness,Clear error messages for users,Actionable error information,Users can understand and fix errors,No,No
+T067,Usability_Testing,Help_Message_Completeness,Medium,Verify help covers all features,Help contains all necessary info,Complete usage documentation,All options documented in help,No,No
+T068,Usability_Testing,Output_Readability,Medium,Test output format readability,Output is human-readable,Clear message formatting,Easy to read and understand output,No,No
+T069,Boundary_Testing,Unicode_Characters,Low,Test with unicode in data,Unicode characters handled correctly,Proper unicode character support,No encoding issues with special chars,Yes,Yes
+T070,Boundary_Testing,Long_Command_Lines,Low,Test very long command combinations,Long CLI commands handled,Complex commands work correctly,No command line length issues,Yes,Yes
+T071,Configuration_Testing,Package_JSON_Scripts,Medium,npm test && npm run dev,Package scripts work correctly,Scripts execute without errors,All npm scripts function properly,No,Yes
+T072,Configuration_Testing,Node_Version_Compatibility,Medium,Test on Node 14+ versions,Works on supported Node versions,Compatible execution,No version-specific errors,No,No
+T073,Documentation_Testing,README_Examples_Work,High,Test all README examples,All documented examples function,Examples produce expected output,Every example in docs is valid,No,No
+T074,Documentation_Testing,Code_Comments_Accuracy,Medium,Verify comments match behavior,Comments reflect actual behavior,Code does what comments say,No misleading documentation,No,No
+T075,End_to_End_Testing,Complete_User_Workflow,High,Full user workflow test,Complete usage scenario works,End-to-end functionality,User can complete full workflow,No,No
