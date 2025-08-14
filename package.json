@@ -1,0 +1,29 @@
+{
+  "name": "message-generator",
+  "version": "1.0.0",
+  "description": "A CLI tool for generating custom messages",
+  "main": "index.js",
+  "bin": {
+    "message-gen": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node bin/cli.js"
+  },
+  "keywords": [
+    "cli",
+    "message",
+    "generator",
+    "tool"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.33.0",
+    "prettier": "^3.6.2"
+  }
+}
